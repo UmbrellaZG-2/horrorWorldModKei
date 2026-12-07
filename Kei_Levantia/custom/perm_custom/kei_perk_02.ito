@@ -1,0 +1,34 @@
+[custom_perk]
+	name="星屑结界"
+	author="Kei"
+	about="在战斗中执行闪避或准备/防御行动时，对当前敌人造成 2 点直接伤害并恢复 1 点理智。"
+
+	level_up_description="战斗中执行[闪避]或[准备/防御]时：#对当前敌人造成 2 点无视护甲伤害#并恢复 1 点理智"
+	description="[升级]##战斗中执行[闪避]或[准备/防御]时：#对当前敌人造成 2 点无视护甲伤害#并恢复 1 点理智"
+	quote="星光化作屏障，将触碰者的恶意尽数弹返。"
+	tags=""
+
+	image="custom\kei_sprites\perk_02.png"
+	image_bg="custom\kei_sprites\card_bg_black.png"
+
+	added_prizes=""
+	removed_prizes=""
+
+[custom_perk_use]
+	can_use="0"
+	use_prizes=""
+
+[custom_perk_inspect]
+	can_inspect="1"
+	inspect="像素点阵构成的六芒星魔法阵在身前展开，#不仅震碎了袭来的怪异，也让紧绷的神经得以喘息。"
+	inspect_prizes=""
+
+[custom_perk_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_perk_availability]
+	level_up_requirements=""
+
+[custom_perk_situational_effects]
+	any_combat_action_used_prizes="if:(global_string_equals:last_combat_action_used:DODGE||global_string_equals:last_combat_action_used:BRACE FOR IMPACT||global_string_equals:last_combat_action_used:PREPARE ATTACK):(deal_damage:2,reason:1,message_log:星屑结界反击：造成 2 点直接伤害，+1 理智！)"

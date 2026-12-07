@@ -1,0 +1,80 @@
+[custom_status]
+	name="日常·圭"
+	author="Kei"
+	contact=""
+
+	description="--状态（个人）--##普通大学生形态，直觉敏锐。##（使用）：消耗1理智，变身为[战服·莱万提亚]#变身持续至当前谜团结束"
+	quote="已经退休了，只想安心读完大学……"
+	tags=""
+
+	image="custom\kei_sprites\status_kei_normal.png"
+	image_bg="custom\kei_sprites\card_bg_white.png"
+
+	added_prizes="set_costume:0,set_global_number:kei_transformed:0"
+	removed_prizes=""
+
+	is_curse="0"
+	is_injury="0"
+
+[custom_status_use]
+	can_use="1"
+	use_prizes="if:(!global_number_greater_than:kei_no_transform_cost:0):(reason:-1),message:星光闪耀！魔法少女「莱万提亚」参上！,injury_ex_unique:战服·莱万提亚,remove_this"
+
+[custom_status_inspect]
+	can_inspect="1"
+	inspect="平日里的圭只是个感官敏锐的普通女大学生。#但在危机逼近时，仍可重新披上那身战服。"
+	inspect_prizes=""
+
+[custom_status_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_status_surgery]
+	can_surgery="0"
+	surgery_prizes=""
+
+[custom_status_treat]
+	can_treat="0"
+	treat_prizes=""
+
+[custom_status_bandage]
+	can_bandage="0"
+	bandage_prizes=""
+
+[custom_status_medical_kit]
+	can_medical_kit="0"
+	medical_kit_prizes=""
+
+[custom_status_prick]
+	can_prick="0"
+	prick_prizes=""
+
+[custom_status_curse_remove]
+	can_curse_remove="0"
+	curse_remove_prizes=""
+
+[custom_status_nurse]
+	nurse_remove="0"
+	nurse_remove_prizes=""
+
+[custom_status_availability]
+	add_to_random_injuries="0"
+	add_to_random_curses="0"
+	add_to_random_mutations="0"
+
+[custom_status_situational_effects]
+	combat_started_prizes=""
+	combat_ended_prizes=""
+	mystery_started_prizes=""
+	mystery_ended_prizes=""
+	combat_won_prizes=""
+	combat_run_prizes=""
+	stamina_lost_prizes=""
+	stamina_gain_prizes=""
+	reason_gain_prizes=""
+	reason_lost_prizes=""
+	doom_gain_prizes=""
+	doom_lost_prizes=""
+	investigation_prizes=""
+	investigation_ended_prizes=""
+	level_up_prizes=""

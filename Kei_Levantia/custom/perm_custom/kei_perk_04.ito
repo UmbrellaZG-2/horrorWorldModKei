@@ -1,0 +1,34 @@
+[custom_perk]
+	name="魔女化前兆"
+	author="Kei"
+	about="每当获得新的诅咒或伤病时，获得 25 点经验值并随机习得 1 个法术（法术栏已满则改为恢复 2 点理智）。"
+
+	level_up_description="获得新的[诅咒]或[伤病]时：#+25 经验，随机习得 1 个法术#（法术栏已满则改为 +2 理智）"
+	description="[升级]##每当获得新的[诅咒]或[伤病]时：#+25 经验，随机习得 1 个法术#（法术栏已满则改为 +2 理智）"
+	quote="绝望与痛楚并非终点，而是魔女诞生的序曲。"
+	tags=""
+
+	image="custom\kei_sprites\perk_04.png"
+	image_bg="custom\kei_sprites\card_bg_black.png"
+
+	added_prizes=""
+	removed_prizes=""
+
+[custom_perk_use]
+	can_use="0"
+	use_prizes=""
+
+[custom_perk_inspect]
+	can_inspect="1"
+	inspect="少女清澈的半张面孔正被无数诡异的瞳孔吞噬——#每一道伤痕与诅咒，都在唤醒禁忌的魔力。"
+	inspect_prizes=""
+
+[custom_perk_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_perk_availability]
+	level_up_requirements=""
+
+[custom_perk_situational_effects]
+	any_card_added_prizes="if:((global_string_equals:last_card_added_subtype:curse||global_string_equals:last_card_added_subtype:major_injury||global_string_equals:last_card_added_subtype:minor_injury)&&!global_string_equals:last_card_added_name:日常·圭&&!global_string_equals:last_card_added_name:战服·莱万提亚):(experience:25,set_global_number:kei_spells_before:0,with:(o_spell_small):(adjust_global_number:kei_spells_before:1),spell,set_global_number:kei_spells_after:0,with:(o_spell_small):(adjust_global_number:kei_spells_after:1),if:(global_number_greater_than:kei_spells_after:kei_spells_before):(message_log:魔女化前兆：+25 经验，随机习得了 1 个法术！):(reason:2,message_log:魔女化前兆：+25 经验，法术栏已满改为 +2 理智！))"

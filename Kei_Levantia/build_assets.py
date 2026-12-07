@@ -41,6 +41,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "_raw_gemini"
 OUT = HERE / "character" / "char_kei"
+CUSTOM_SPRITES = HERE / "custom" / "kei_sprites"
 
 SIZES: Mapping[str, tuple[int, int]] = {
     "portrait_a": (195, 164),
@@ -50,6 +51,13 @@ SIZES: Mapping[str, tuple[int, int]] = {
     "chibi": (105, 57),
 }
 MAIN_KEYS = tuple(SIZES)
+PERK_SIZE = (170, 96)
+EVENT_SIZE = (195, 164)
+PERK_KEYS = ("perk_01", "perk_02", "perk_03", "perk_04")
+ITEM_KEYS = ("weapon_01", "weapon_02", "item_01")
+EVENT_KEYS = ("evt_01", "evt_02", "evt_03", "evt_04")
+CARD_KEYS = PERK_KEYS + ITEM_KEYS
+SINGLE_KEYS = MAIN_KEYS + CARD_KEYS + EVENT_KEYS
 STATUS_KEYS = (
     "low_stamina", "low_reason", "ritual_mask", "karukosa", "crestfallen",
     "cursed_sign", "broken_nose", "insumasu", "slit_mouth", "hunger",
@@ -397,7 +405,7 @@ def render_sprite(
 def _load_input(key: str, raw_dir: Path = RAW) -> Image.Image:
     """Validate and load one raw Gemini image."""
 
-    if key not in MAIN_KEYS:
+    if key not in SINGLE_KEYS:
         raise ValueError(f"未知素材名：{key}")
     if not raw_dir.is_dir():
         raise FileNotFoundError(f"找不到输入目录：{raw_dir}")
@@ -1218,10 +1226,117 @@ def _size_for_output(name: str) -> tuple[int, int]:
     return SIZES.get(key, SIZES["portrait_a"])
 
 
+def process_perk_card(
+    key: str,
+    raw: Image.Image,
+    out_dir: Path,
+    *,
+    style: str = DEFAULT_STYLE,
+) -> Image.Image:
+    """Convert a 16:9 Gemini perk card illustration into crisp 170x96 WOH pixel art.
+
+    Uses full-bleed center-cropping to 170:96 and sets pixel (0, 95) to #00FF00 so
+    GameMaker's bottom-left transparent key preserves all solid black/white card pixels.
+    """
+    tw, th = PERK_SIZE
+    rw, rh = raw.size
+    target_ratio = tw / th
+    cur_ratio = rw / rh
+    if cur_ratio > target_ratio:
+        new_w = max(1, round(rh * target_ratio))
+        left = (rw - new_w) // 2
+        cropped = raw.crop((left, 0, left + new_w, rh))
+    else:
+        new_h = max(1, round(rw / target_ratio))
+        top = (rh - new_h) // 2
+        cropped = raw.crop((0, top, rw, top + new_h))
+
+    # Flatten onto solid black first so alpha is fully opaque across the 170x96 card
+    opaque = Image.new("RGBA", cropped.size, (0, 0, 0, 255))
+    opaque = Image.alpha_composite(opaque, cropped.convert("RGBA"))
+
+    styled = render_sprite(
+        opaque,
+        PERK_SIZE,
+        style=style,
+        allow_teal=False,
+        white_outline=False,
+        is_pixel_input=False,
+    )
+    # Bottom-left pixel (0, th-1) = #00FF00 transparency key for GameMaker custom cards
+    card = Image.new("RGBA", PERK_SIZE, (0, 0, 0, 255))
+    card = Image.alpha_composite(card, styled)
+    card.putpixel((0, th - 1), GAME_GREEN)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dst = out_dir / f"{key}.png"
+    card.save(dst, format="PNG", optimize=True)
+    _validate_png(dst, PERK_SIZE)
+
+    bg_path = out_dir / "card_bg_black.png"
+    if not bg_path.is_file():
+        bg = Image.new("RGBA", PERK_SIZE, (0, 0, 0, 255))
+        bg.save(bg_path, format="PNG", optimize=True)
+
+    print(f"[ok]  {key:12s} -> {dst.relative_to(HERE)} {PERK_SIZE} (style={style})")
+    return card
+
+
+def process_event_art(
+    key: str,
+    raw: Image.Image,
+    out_dir: Path,
+    *,
+    style: str = DEFAULT_STYLE,
+) -> Image.Image:
+    """Convert a 4:3 Gemini event illustration into crisp 195x164 opaque WOH pixel art."""
+    tw, th = EVENT_SIZE
+    rw, rh = raw.size
+    target_ratio = tw / th
+    cur_ratio = rw / rh
+    if cur_ratio > target_ratio:
+        new_w = max(1, round(rh * target_ratio))
+        left = (rw - new_w) // 2
+        cropped = raw.crop((left, 0, left + new_w, rh))
+    else:
+        new_h = max(1, round(rw / target_ratio))
+        top = (rh - new_h) // 2
+        cropped = raw.crop((0, top, rw, top + new_h))
+
+    opaque = Image.new("RGBA", cropped.size, (0, 0, 0, 255))
+    opaque = Image.alpha_composite(opaque, cropped.convert("RGBA"))
+
+    styled = render_sprite(
+        opaque,
+        EVENT_SIZE,
+        style=style,
+        allow_teal=False,
+        white_outline=False,
+        is_pixel_input=False,
+    )
+    panel = Image.new("RGBA", EVENT_SIZE, (0, 0, 0, 255))
+    panel = Image.alpha_composite(panel, styled)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    dst = out_dir / f"{key}.png"
+    panel.save(dst, format="PNG", optimize=True)
+    _validate_png(dst, EVENT_SIZE)
+    print(f"[ok]  {key:12s} -> {dst.relative_to(HERE)} {EVENT_SIZE} (style={style})")
+    return panel
+
+
 def _run_single(key: str, *, raw_dir: Path, style: str, white_outline: bool) -> int:
     """Process one Gemini result and preserve unrelated existing outputs."""
 
     raw = _load_input(key, raw_dir=raw_dir)
+    if key in CARD_KEYS:
+        process_perk_card(key, raw, CUSTOM_SPRITES, style=style)
+        print(f"\n完成：已处理卡面 {key}.png（style={style}）；输出目录：{CUSTOM_SPRITES}")
+        return 0
+    if key in EVENT_KEYS:
+        process_event_art(key, raw, CUSTOM_SPRITES, style=style)
+        print(f"\n完成：已处理事件插图 {key}.png（style={style}）；输出目录：{CUSTOM_SPRITES}")
+        return 0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".char_kei_staging_", dir=OUT.parent) as temp:
         stage = Path(temp)
@@ -1248,9 +1363,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--one",
-        choices=MAIN_KEYS,
+        choices=SINGLE_KEYS,
         metavar="NAME",
-        help="只处理一张已放入输入目录的图片，例如 --one portrait_a",
+        help="只处理一张已放入输入目录的图片，例如 --one portrait_a 或 --one perk_01",
     )
     parser.add_argument(
         "--style",
@@ -1308,6 +1423,17 @@ def main(argv: list[str] | None = None) -> int:
             for name in expected:
                 shutil.copy2(stage / name, OUT / name)
         print(f"\n完成：已生成并验证 {len(_expected_outputs())} 个文件到 {OUT}")
+        built_cards = []
+        for pkey in CARD_KEYS:
+            if (raw_dir / f"{pkey}.png").is_file():
+                process_perk_card(pkey, _load_input(pkey, raw_dir=raw_dir), CUSTOM_SPRITES, style=args.style)
+                built_cards.append(pkey)
+        for ekey in EVENT_KEYS:
+            if (raw_dir / f"{ekey}.png").is_file():
+                process_event_art(ekey, _load_input(ekey, raw_dir=raw_dir), CUSTOM_SPRITES, style=args.style)
+                built_cards.append(ekey)
+        if built_cards:
+            print(f"同时处理了 {len(built_cards)} 张特质/道具/事件图到 {CUSTOM_SPRITES}")
         return 0
     except Exception as exc:
         print(f"[error] {exc}", file=sys.stderr)

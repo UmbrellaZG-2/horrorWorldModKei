@@ -1,0 +1,34 @@
+[custom_perk]
+	name="奇迹的代偿"
+	author="Kei"
+	about="击败敌人后，若当前理智低于最大理智的 50%，则降低 3% 毁灭值。"
+
+	level_up_description="击败敌人后：#若当前理智低于最大值的 50%#-3% 毁灭值"
+	description="[升级]##击败敌人后：#若当前理智低于最大值的 50%#-3% 毁灭值"
+	quote="魔法少女的宿命，便是以自己的崩溃替世界抵偿灾厄。"
+	tags=""
+
+	image="custom\kei_sprites\perk_03.png"
+	image_bg="custom\kei_sprites\card_bg_black.png"
+
+	added_prizes=""
+	removed_prizes=""
+
+[custom_perk_use]
+	can_use="0"
+	use_prizes=""
+
+[custom_perk_inspect]
+	can_inspect="1"
+	inspect="天平的一端是染血的蝴蝶结，另一端是崩塌的古神时钟。#越是濒临疯狂，你换来的奇迹就越沉重。"
+	inspect_prizes=""
+
+[custom_perk_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_perk_availability]
+	level_up_requirements=""
+
+[custom_perk_situational_effects]
+	combat_won_prizes="copy_global_number_to:sanity:kei_double_reason,multiply_global_number:kei_double_reason:2,if:(global_number_less_than:kei_double_reason:sanity_max):(doom:-3,message_log:奇迹的代偿：理智低于一半，毁灭值 -3%！)"

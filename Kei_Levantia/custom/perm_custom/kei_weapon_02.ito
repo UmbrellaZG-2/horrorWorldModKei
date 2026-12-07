@@ -1,0 +1,91 @@
+[custom_item]
+	name="星陨重杖·破晓"
+	author="Kei"
+	about="星屑灵视杖进阶后的单手重武器，以力量命中；战斗中可消耗 2 理智施展星辰碎击。"
+
+	image="custom\kei_sprites\weapon_02.png"
+	image_bg="custom\kei_sprites\card_bg_black.png"
+	alt_inventory_icon=""
+
+	category="weapon"
+	tags="[钝器][单手][力量]"
+
+	description="（使用·星辰碎击）：-2 理智，造成 6 点无视护甲伤害#若处于变身形态，额外 -1% 毁灭值"
+	quote="以星辰坠落之势，碾碎一切旧日余孽。"
+
+	is_book="0"
+
+	inventory_added_prizes=""
+	inventory_removed_prizes=""
+
+[custom_item_equip]
+	can_equip="1"
+	equipment_slot="A"
+	equip_prizes=""
+	unequip_prizes=""
+	fast_equip="0"
+	sound=""
+
+[custom_item_use]
+	can_use="1"
+	use_prizes="if:(is_combat&&!is_combat_intro):(reason:-2,deal_damage:6,if:(global_number_equals:kei_transformed:1||global_number_equals:costume:1):(doom:-1,message_log:星辰碎击（变身共鸣）：-2 理智，造成 6 点无视护甲伤害，毁灭值 -1%！):(message_log:星辰碎击：-2 理智，造成 6 点无视护甲伤害！),close_this):(message:只能在战斗中以敌人为目标施展[星辰碎击]。)"
+
+[custom_item_sale]
+	can_sell="0"
+	illicit="0"
+	price="0"
+	sell_prizes=""
+
+[custom_item_throw]
+	can_throw="0"
+	throw_damage="0"
+	throw_prizes=""
+
+[custom_item_inspect]
+	can_inspect="1"
+	inspect="星光化作了足以击碎颅骨的重量。"
+	inspect_prizes=""
+
+[custom_item_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_item_store]
+	can_store="1"
+
+[custom_item_weapon_stats]
+	scaling="str"
+	damage="8"
+	speed="100"
+	chance_to_hit="75"
+	damage_type="blunt"
+	hands="1"
+
+	can_shoot="0"
+	shoot_damage="0"
+	shoot_ringing_ears="0"
+
+	attack="BASH"
+	strong_attack="BASH"
+
+[custom_item_store_availability]
+	add_to_shiba_store="0"
+	add_to_occult_store="0"
+	add_to_hardware_store="0"
+	add_to_illegal_den="0"
+	add_to_pharmacy="0"
+	add_to_festival_store="0"
+	add_to_vending_machine="0"
+	add_to_custom_stores=""
+
+[custom_item_random_availability]
+	add_to_books="0"
+	add_to_magic_items="0"
+	add_to_masks="0"
+	add_to_poor="0"
+	add_to_cook_book="0"
+	add_to_rings="0"
+	add_to_history_club="0"
+	add_to_improvised_weapons="0"
+
+[custom_item_situational_effects]

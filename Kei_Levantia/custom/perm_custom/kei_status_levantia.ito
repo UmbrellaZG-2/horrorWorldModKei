@@ -1,0 +1,80 @@
+[custom_status]
+	name="战服·莱万提亚"
+	author="Kei"
+	contact=""
+
+	description="--状态（个人）--##魔法少女变身形态！##全属性大幅强化：#力量+10 敏捷+5 感知+4#魅力+8 学识+4 幸运+8#每次调查地点：-1理智#谜团结束：解除变身，复原为[日常·圭]"
+	quote="镜头对准了？反派们，准备挨打吧！"
+	tags=""
+
+	image="custom\kei_sprites\status_kei_levantia.png"
+	image_bg="custom\kei_sprites\card_bg_white.png"
+
+	added_prizes="set_costume:1,set_global_number:kei_transformed:1,adjust_global_number:strength:10,adjust_global_number:dexterity:5,adjust_global_number:perception:4,adjust_global_number:charisma:8,adjust_global_number:knowledge:4,adjust_global_number:luck:8"
+	removed_prizes="set_costume:0,set_global_number:kei_transformed:0,adjust_global_number:strength:-10,adjust_global_number:dexterity:-5,adjust_global_number:perception:-4,adjust_global_number:charisma:-8,adjust_global_number:knowledge:-4,adjust_global_number:luck:-8"
+
+	is_curse="0"
+	is_injury="0"
+
+[custom_status_use]
+	can_use="0"
+	use_prizes=""
+
+[custom_status_inspect]
+	can_inspect="1"
+	inspect="压倒性的力量与耀眼的光芒背后，#过度透支的魔力正不断侵蚀你的精神。"
+	inspect_prizes=""
+
+[custom_status_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_status_surgery]
+	can_surgery="0"
+	surgery_prizes=""
+
+[custom_status_treat]
+	can_treat="0"
+	treat_prizes=""
+
+[custom_status_bandage]
+	can_bandage="0"
+	bandage_prizes=""
+
+[custom_status_medical_kit]
+	can_medical_kit="0"
+	medical_kit_prizes=""
+
+[custom_status_prick]
+	can_prick="0"
+	prick_prizes=""
+
+[custom_status_curse_remove]
+	can_curse_remove="0"
+	curse_remove_prizes=""
+
+[custom_status_nurse]
+	nurse_remove="0"
+	nurse_remove_prizes=""
+
+[custom_status_availability]
+	add_to_random_injuries="0"
+	add_to_random_curses="0"
+	add_to_random_mutations="0"
+
+[custom_status_situational_effects]
+	combat_started_prizes=""
+	combat_ended_prizes=""
+	mystery_started_prizes=""
+	mystery_ended_prizes="remove_this,injury_ex_unique:日常·圭,message_log:谜团结束，莱万提亚解除了变身，回到日常形态。"
+	combat_won_prizes=""
+	combat_run_prizes=""
+	stamina_lost_prizes=""
+	stamina_gain_prizes=""
+	reason_gain_prizes=""
+	reason_lost_prizes=""
+	doom_gain_prizes=""
+	doom_lost_prizes=""
+	investigation_prizes="if:(!global_number_greater_than:kei_no_reason_drain:0):(reason:-1,message_log:维持魔法少女变身消耗了 1 点理智。)"
+	investigation_ended_prizes=""
+	level_up_prizes=""

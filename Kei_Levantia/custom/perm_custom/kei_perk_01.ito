@@ -1,0 +1,34 @@
+[custom_perk]
+	name="灵魂结晶的微光"
+	author="Kei"
+	about="施放任意法术时，恢复 1 点体力并获得 15 点经验值。"
+
+	level_up_description="施放任意法术时：#+1 体力，+15 经验"
+	description="[升级]###在战斗或探索中施放任意法术时：#+1 体力，+15 经验"
+	quote="以魔力滋养肉身，哪怕灵魂正一点点龟裂。"
+	tags=""
+
+	image="custom\kei_sprites\perk_01.png"
+	image_bg="custom\kei_sprites\card_bg_black.png"
+
+	added_prizes=""
+	removed_prizes=""
+
+[custom_perk_use]
+	can_use="0"
+	use_prizes=""
+
+[custom_perk_inspect]
+	can_inspect="1"
+	inspect="布满裂纹的灵魂宝石仍在闪烁微光——#每一次咏唱都在修复你的躯体，却让理智滑向深渊。"
+	inspect_prizes=""
+
+[custom_perk_discard]
+	can_discard="0"
+	discard_prizes=""
+
+[custom_perk_availability]
+	level_up_requirements=""
+
+[custom_perk_situational_effects]
+	any_card_cast_prizes="stamina:1,experience:15,message_log:灵魂结晶的微光：+1 体力，+15 经验！"
